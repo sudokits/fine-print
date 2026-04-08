@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Source+Serif+4:wght@400;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/fonts.css');
+
+:root {
+  --space-unit: 1rem;
+  --color-background: #faf8f4;
+  --color-surface: #f2ede3;
+  --color-code-block-bg: #f3ece0;
+  --color-diagram-bg: #f3ece0;
+  --color-table-header-bg: #eee4d7;
+  --color-table-row-even: #f7f1e8;
+  --color-text: #2c2416;
+  --color-text-muted: #6c5c47;
+  --color-text-subtle: #8a7b67;
+  --color-heading: #241b10;
+  --color-border: #d9cdba;
+  --color-accent: #b5682a;
+  --color-link: #b5682a;
+  --color-code-bg: #eadfcc;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-heading: 'Lora', Georgia, serif;
+  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
+  --font-size-body: 1.0625rem;
+  --line-height-body: 1.75;
+  --line-height-heading: 1.24;
+  --reading-width: 68ch;
+  --scrollbar-size: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-border), transparent 25%) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-border), transparent 25%);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-border), transparent 5%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-background);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  position: relative;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  background: var(--color-background);
+  overflow-x: hidden;
+}
+
+.app-shell.app-ready {
+  opacity: 1;
+}
+
+.split-layout {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.split-left {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  border-right: 1px solid var(--color-border);
+  transition: flex-basis 300ms ease, opacity 300ms ease, border-color 260ms ease;
+}
+
+.split-right {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+.split-layout.editor-collapsed .split-left {
+  flex-basis: 0 !important;
+  opacity: 0;
+  border-right-color: transparent;
+  pointer-events: none;
+}
+
+.split-handle {
+  flex: 0 0 4px;
+  width: 4px;
+  cursor: col-resize;
+  background: var(--color-border);
+  opacity: 0.55;
+  transition: opacity 180ms ease;
+}
+
+.split-handle:hover,
+.split-layout.is-dragging .split-handle {
+  opacity: 0.95;
+}
+
+.editor-collapse-button {
+  position: absolute;
+  top: 0.95rem;
+  right: 0.85rem;
+  z-index: 10;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-surface), transparent 25%);
+  line-height: 0;
+  color: var(--color-text-subtle);
+  opacity: 0.55;
+  transition: opacity 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.editor-collapse-button svg {
+  display: block;
+}
+
+.editor-collapse-button svg,
+.document-switcher-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.editor-collapse-button:hover {
+  opacity: 1;
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.floating-editor-toggle {
+  position: fixed;
+  top: 0.95rem;
+  left: 0.95rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-surface), transparent 18%);
+  color: var(--color-text-subtle);
+  display: grid;
+  place-items: center;
+  opacity: 0.68;
+  z-index: 25;
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+.floating-editor-toggle:hover {
+  opacity: 1;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.settings-gear-button {
+  position: fixed;
+  right: 0.95rem;
+  bottom: 0.95rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-surface), transparent 50%);
+  color: var(--color-text-subtle);
+  opacity: 0.3;
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  transition: opacity 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.settings-gear-button:hover,
+.settings-gear-button:focus-visible {
+  cursor: pointer;
+  opacity: 1;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.document-switcher-float {
+  position: fixed;
+  top: 0.95rem;
+  left: 0.95rem;
+  z-index: 32;
+}
+
+.document-switcher-float.offset-for-editor-toggle {
+  left: 3.2rem;
+}
+
+.document-switcher-button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-surface), transparent 18%);
+  color: var(--color-text-subtle);
+  opacity: 0.68;
+  display: grid;
+  place-items: center;
+  transition: opacity 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.document-switcher-button:hover,
+.document-switcher-button:focus-visible,
+.document-switcher-float.open .document-switcher-button {
+  cursor: pointer;
+  opacity: 1;
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.document-switcher-popover {
+  position: absolute;
+  top: 2.28rem;
+  left: 0;
+  width: min(20.5rem, calc(100vw - 1.9rem));
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-surface), transparent 8%);
+  backdrop-filter: blur(10px);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.document-switcher-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.document-switcher-select {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.3rem 1.55rem 0.3rem 0.42rem;
+  background: color-mix(in srgb, var(--color-surface), transparent 8%);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-text-subtle) 50%),
+    linear-gradient(135deg, var(--color-text-subtle) 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.72rem) calc(50% + 0.02rem),
+    calc(100% - 0.5rem) calc(50% + 0.02rem);
+  background-size: 0.28rem 0.28rem, 0.28rem 0.28rem;
+  background-repeat: no-repeat;
+}
+
+.document-switcher-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.document-switcher-action {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.26rem 0.56rem;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.document-switcher-action:hover:not(:disabled) {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.document-switcher-action.danger:hover:not(:disabled) {
+  color: #bb3a3a;
+  border-color: #bb3a3a;
+}
+
+.document-switcher-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.focus-mode .editor-panel {
+  opacity: 0.62;
+}
+
+.focus-mode .editor-meta,
+.focus-mode .editor-collapse-button {
+  opacity: 0.35;
+}
+
+.focus-mode .renderer-panel {
+  padding-inline: clamp(1.35rem, 6vw, 5rem);
+}
+
+@media (max-width: 760px) {
+  .split-left {
+    min-width: 220px;
+  }
+
+  .editor-collapse-button {
+    top: 0.65rem;
+    right: 0.6rem;
+  }
+
+  .floating-editor-toggle {
+    top: 0.65rem;
+    left: 0.65rem;
+  }
+
+  .settings-gear-button {
+    right: 0.65rem;
+    bottom: 0.65rem;
+  }
+
+  .document-switcher-float {
+    top: 0.65rem;
+    left: 0.65rem;
+  }
+
+  .document-switcher-float.offset-for-editor-toggle {
+    left: 2.9rem;
+  }
+
+  .document-switcher-popover {
+    width: min(18.2rem, calc(100vw - 1.3rem));
+  }
+
+  .document-switcher-select {
+    font-size: 0.75rem;
+  }
+}
